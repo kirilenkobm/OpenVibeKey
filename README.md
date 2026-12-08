@@ -1,5 +1,7 @@
 # Open VibeKey
 
+> Personal fork with native Scroll Up / Scroll Down actions. To install this fork on another Mac, follow [FORK.md](FORK.md).
+
 <p>
   <a href="https://github.com/palaemonboy/OpenVibeKey/stargazers"><img src="https://img.shields.io/github/stars/palaemonboy/OpenVibeKey?style=flat&logo=github" alt="GitHub stars"></a>
   <a href="https://github.com/palaemonboy/OpenVibeKey/releases/latest"><img src="https://img.shields.io/github/v/release/palaemonboy/OpenVibeKey?display_name=release&logo=github" alt="Latest release"></a>

@@ -58,6 +58,8 @@ enum EnglishStrings {
         "仍然退出": "Quit Anyway",
         "这是旧版单击切换动作。使用双击开关时，请将单击改为所需的快捷键、媒体键或 App。": "This is the legacy single-click profile action. When enabling double clicks, choose your desired shortcut, media key, or app for single clicks.",
         "循环切换配置": "Cycle profiles",
+        "向上滚动": "Scroll Up",
+        "向下滚动": "Scroll Down",
         "主机动作绑定": "Host action bindings",
         "按配置列表顺序循环切换，需要 App 保持运行。要连续切换，请在每份配置中选择此动作。": "Cycles in profile list order while the app is running. Select this action in every profile to keep cycling.",
         "已切换到：{0}": "Switched to: {0}",

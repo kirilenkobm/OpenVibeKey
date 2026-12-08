@@ -29,6 +29,7 @@ let MAIN_KEYS: [(token: String, label: String)] = {
     for c in "1234567890" { a.append((String(c), String(c))) }
     for i in 1...12 { a.append(("F\(i)", "F\(i)")) }
     a += [("Left","←"),("Right","→"),("Up","↑"),("Down","↓")]
+    a += [("ScrollUp", "向上滚动"), ("ScrollDown", "向下滚动")]
     a += [("Space","空格"),("Enter","⏎"),("Esc","Esc"),("Tab","⇥"),("Delete","⌦"),("Backspace","⌫")]
     a += [("-","-"),("=","="),("[","["),("]","]"),(";",";"),("'","'"),(",",","),(".","."),("/","/"),("`","`")]
     a += MEDIA_KEYS.map { ($0.token, $0.label) }   // 媒体键走固定功能通道，见 MEDIA_KEYS

@@ -46,6 +46,7 @@ Open VibeKey stays in the menu bar, so it does not appear in the Dock.
 ## Features
 
 - **Custom shortcuts:** Assign keyboard shortcuts or media actions to the buttons, dial turns, and dial press.
+- **Scroll with the dial:** Choose **Scroll Up** for **Dial left** and **Scroll Down** for **Dial right** in the key menus. These use the device's native wheel commands and save with the current profile.
 - **Open apps:** Use a button or the dial press to launch or switch to a chosen app.
 - **Profiles:** Save different setups and switch between them from the menu bar.
 - **Double-click the dial to switch profiles:** Enabled by default. Press the dial twice within the interval to cycle through saved profiles and receive a notification, without triggering the single-click action. A single click waits until the interval expires before performing its original action. Use the up/down buttons to adjust the global interval in 0.1 s steps (default 0.5 s; range 0.1–1 s); changes save automatically. Requires Accessibility access and the app running in the background, even with the main window closed. Other buttons and dial rotation are unchanged.

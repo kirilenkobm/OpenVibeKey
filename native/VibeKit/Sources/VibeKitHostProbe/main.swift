@@ -161,6 +161,14 @@ do {
     check("modifier held for shortcut", events[1].flags.contains(.maskCommand) && events[2].flags.contains(.maskCommand))
     check("modifier released", events[3].flags.isEmpty)
     check("empty single action does nothing", try DialSingleAction.events(for: []).isEmpty)
+    for (token, delta) in [("ScrollUp", Int64(3)), ("ScrollDown", Int64(-3))] {
+        let scroll = try DialSingleAction.events(for: [token])
+        check("\(token) replays one wheel event", scroll.count == 1 && scroll[0].type == .scrollWheel)
+        check("\(token) scroll direction", scroll[0].getIntegerValueField(.scrollWheelEventDeltaAxis1) == delta)
+        check("\(token) only scrolls vertically", scroll[0].getIntegerValueField(.scrollWheelEventDeltaAxis2) == 0)
+        check("\(token) does not inherit capture modifiers", scroll[0].flags.isEmpty)
+    }
+    check("scroll modifier chords are rejected", !DialSingleAction.supports(["LCmd", "ScrollUp"]))
     for token in DialSingleAction.mediaCodes.keys {
         let media = try DialSingleAction.events(for: [token])
         check("\(token) creates balanced media events", media.count == 2 && media.allSatisfy { NSEvent(cgEvent: $0)?.type == .systemDefined })

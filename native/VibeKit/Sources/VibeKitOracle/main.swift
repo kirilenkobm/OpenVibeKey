@@ -95,6 +95,13 @@ do {
     check("LCtrl+LShift+A entries", (try? VibeKitKeymap.tokensToEntries(["LCtrl","LShift","A"])) == entries(km["LCtrl+LShift+A"]!))
     check("display LCmd+C", VibeKitKeymap.tokensToDisplay(["LCmd","C"]) == (km["display_LCmd+C"] as! String))
     check("display ROpt+Right", VibeKitKeymap.tokensToDisplay(["ROpt","Right"]) == (km["display_ROpt+Right"] as! String))
+    for (token, value, index) in [("ScrollUp", UInt8(5), UInt8(5)), ("ScrollDown", UInt8(6), UInt8(4))] {
+        let entry = KeyEntry(page: 7, value: value, sign: 0)
+        check("\(token) uses native mouse entry", (try? VibeKitKeymap.tokensToEntries([token])) == [entry])
+        check("\(token) readback token", VibeKitKeymap.entryToToken(VibeKitKeymap.entryFromWire(7, value)) == token)
+        let expected = VibeKitFrame.sentFrame(b0: 1, b1: 6, b2: 0x50, b3: 4, payload: [index, 1, 1, 7, value])
+        check("\(token) device frame", (try? VibeKitCommands.buildShortcut(index: index, tokens: [token])) == expected)
+    }
 }
 print("== 负例 ==")
 do {

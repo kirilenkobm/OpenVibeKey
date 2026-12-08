@@ -41,11 +41,20 @@ public enum DialSingleAction {
         }
     }
     public static func supports(_ tokens: [String]) -> Bool {
-        tokens.isEmpty || (tokens.count == 1 && mediaCodes[tokens[0]] != nil)
+        tokens.isEmpty || (tokens.count == 1 && (mediaCodes[tokens[0]] != nil || VibeKitKeymap.isScrollToken(tokens[0])))
             || (tokens.allSatisfy { keyCodes[$0] != nil } && tokens.count <= 4)
     }
     public static func events(for tokens: [String]) throws -> [CGEvent] {
         guard supports(tokens) else { throw Failure.unsupported }
+        if tokens.count == 1, VibeKitKeymap.isScrollToken(tokens[0]) {
+            let source = CGEventSource(stateID: .privateState)
+            guard let event = CGEvent(scrollWheelEvent2Source: source, units: .line, wheelCount: 1,
+                                      wheel1: tokens[0] == "ScrollUp" ? 3 : -3, wheel2: 0, wheel3: 0)
+            else { throw Failure.eventCreation }
+            // Dial capture uses a modifier chord; scrolling must not inherit it.
+            event.flags = []
+            return [event]
+        }
         if tokens.count == 1, let code = mediaCodes[tokens[0]] {
             return try [true, false].map { down in
                 let state = Int(down ? NX_KEYDOWN : NX_KEYUP)

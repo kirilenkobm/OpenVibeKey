@@ -49,12 +49,18 @@ public enum VibeKitKeymap {
         // 导航
         "Up": key(0x52), "Down": key(0x51), "Left": key(0x50), "Right": key(0x4f),
         "Home": key(0x4a), "End": key(0x4d), "PageUp": key(0x4b), "PageDown": key(0x4e),
+        // Vendor mouse entries, recovered from Ulanzi Studio's shortcut converter.
+        "ScrollUp": KeyEntry(page: 7, value: 5, sign: 0), "ScrollDown": KeyEntry(page: 7, value: 6, sign: 0),
         // 媒体
         "VolumeUp": key(0x80), "VolumeDown": key(0x81), "Mute": key(0x7f),
     ]
 
     public static func isModifierToken(_ token: String) -> Bool {
         entryMap[token]?.page == 3
+    }
+
+    public static func isScrollToken(_ token: String?) -> Bool {
+        token == "ScrollUp" || token == "ScrollDown"
     }
 
     /// token 列表 → 设备条目列表。未知 token 抛 unknownKey；超上限抛 tooManyEntries。
@@ -90,6 +96,7 @@ public enum VibeKitKeymap {
         "Space": "空格", "Up": "↑", "Down": "↓", "Left": "←", "Right": "→",
         "Backspace": "⌫", "Enter": "⏎", "Tab": "⇥", "CapsLock": "⇪", "Delete": "⌦",
         "VolumeUp": "音量+", "VolumeDown": "音量-", "Mute": "静音",
+        "ScrollUp": "向上滚动", "ScrollDown": "向下滚动",
     ]
 
     public static func tokenLabel(_ token: String) -> String { tokenLabels[token] ?? token }

@@ -5,6 +5,7 @@
 import SwiftUI
 import AppKit
 import VibeKitHost
+import VibeKitCore
 
 struct ShortcutEditor: View {
     @ObservedObject private var language = AppLanguage.shared
@@ -24,6 +25,7 @@ struct ShortcutEditor: View {
     // 只有 btn1/2/3/dialP 能绑 App。旋钮左转/右转不行——连续转动会连发哨兵键。
     private var allowsAppBinding: Bool { APP_BINDABLE_SLOTS.contains(b.id) }
     private var isAppBound: Bool { b.appName != nil || b.cyclesProfiles }
+    private var allowsModifiers: Bool { !b.cyclesProfiles && !VibeKitKeymap.isScrollToken(b.mainKey) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -41,17 +43,17 @@ struct ShortcutEditor: View {
                 // 修饰键/主键任一改动即写入设备（无「应用」按钮）。只在用户交互处触发，
                 // 不用 onChange —— 否则设备回读回填也会被当成改动，形成写-读-写循环。
                 ForEach(MODS, id: \.token) { m in
-                    let on = !b.cyclesProfiles && b.mods.contains(m.token)
+                    let on = allowsModifiers && b.mods.contains(m.token)
                     Text(m.label)
                         .frame(width: 28, height: 26)
                         .background(on ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(Color.primary.opacity(0.06)),
                                     in: RoundedRectangle(cornerRadius: 7, style: .continuous))
                         .foregroundStyle(on ? Color.white : .primary)
-                        .opacity(b.cyclesProfiles ? 0.4 : 1)
+                        .opacity(allowsModifiers ? 1 : 0.4)
                         .scaleEffect(on ? 1.08 : 1)
                         .contentShape(Rectangle())
                         .onTapGesture {
-                            guard !b.cyclesProfiles else { return }
+                            guard allowsModifiers else { return }
                             if on { b.mods.remove(m.token) } else { b.mods.insert(m.token) }
                             onApply()
                         }
@@ -66,7 +68,7 @@ struct ShortcutEditor: View {
                         if v == OPEN_APP_TOKEN || v == OPEN_APP_PICK_TOKEN { showAppPicker = true }
                         else if v == CYCLE_PROFILES_TOKEN { onCycleProfiles() }
                         else {
-                            if b.cyclesProfiles { b.mods = [] }
+                            if !allowsModifiers || VibeKitKeymap.isScrollToken(v) { b.mods = [] }
                             b.mainKey = v; onApply()
                         }
                     })) {
